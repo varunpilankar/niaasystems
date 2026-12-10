@@ -1,5 +1,10 @@
 {
   "name": "niaasystems",
   "private": true,
-  "scripts": { "build": "mkdir -p dist && cp index.html dist/" }
+  "scripts": {
+    "build": "rm -rf dist && cp -r public dist"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.0"
+  }
 }
