@@ -1,8 +1,13 @@
-# Photos
+# Photography
 
-Photos are free-licence Unsplash images, hotlinked from images.unsplash.com and shown in greyscale so they sit in the NIAA palette.
-The slot-to-photo map is `PHOTOS` at the top of `build.py` (photo id, alt text, photographer). Credits appear on /credits automatically.
+Site photography is currently hotlinked from Unsplash in the HTML under `public/`. There is no `build.py` or central `PHOTOS` map; edit the relevant page's image URL and review the attribution in [`public/credits.html`](public/credits.html).
 
-To swap a photo: change its id in `PHOTOS` and rebuild. To use your own file instead, save it as `assets/photos/<slot>.jpg` (see tools/prepare_photos.py); a local file wins over the Unsplash one.
-Slots: home-hero, brands-hero, brands-opencora, brands-omnicora, about-hero, about-why, services-hero, partners-hero, careers-hero, home-careers, insights-featured.
-Social links are listed in the footer of each page under `public/`; edit those HTML files to update them.
+To prepare a local replacement, install Pillow and run:
+
+```sh
+python3 tools/prepare_photos.py photos-in/
+```
+
+The helper writes resized JPEGs to `public/assets/photos/`. Update the relevant page to use `/assets/photos/<slot>.jpg`, then run `npm run build`. The helper accepts these slots: `home-hero`, `home-careers`, `about-hero`, `about-why`, `brands-hero`, `brands-opencora`, `brands-omnicora`, `services-hero`, `partners-hero`, `careers-hero`, and `insights-featured`.
+
+Social links are listed in the footer of each page under `public/`.
