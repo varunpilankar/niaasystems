@@ -89,6 +89,7 @@ a.card{text-decoration:none}.card .more::after,a.card::after{content:'';position
 .jr .ico{width:64px;height:64px;border:1px solid var(--ink);display:grid;place-items:center;background:var(--white);position:relative;z-index:1;color:var(--ink)}.sec.o .jr .ico{background:var(--soft)}
 .jr li:not(:last-child)::before{content:'';position:absolute;top:32px;left:64px;right:calc(-1*var(--gap));height:1px;background:var(--ink)}
 .jr h3{margin-top:20px;font-size:1.1rem}.jr p{font-size:.88rem;margin-top:6px}.jr .badge{font-size:.6rem;padding:4px 8px;margin:10px 0 0}
+@media(min-width:1100px){.jr li{display:flex;flex-direction:column;align-items:center}.jr .tx2{width:100%;text-align:center}.jr li:not(:last-child)::before{left:calc(50% + 32px);right:calc(32px - 50% - var(--gap))}}
 
 .roles{list-style:none;border-top:1px solid var(--ink)}.roles li{display:grid;grid-template-columns:2fr 1.3fr .8fr auto;gap:var(--gap);align-items:center;padding:22px 0;border-bottom:1px solid var(--border)}.roles b{font-weight:700}
 .card.lead-card{flex-direction:row;gap:24px;align-items:center;max-width:520px}.avatar{width:96px;height:96px;background:var(--ink);color:var(--white);display:grid;place-items:center;font:300 2.6rem var(--display);flex:none}
