@@ -36,7 +36,7 @@ h3{font:700 1.35rem/1.3 var(--ui);letter-spacing:0}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:32px}
 .logo{display:inline-block;font:700 1.05rem/1 var(--ui);letter-spacing:.28em;text-transform:uppercase;text-decoration:none;margin-left:-.077em;white-space:nowrap}
 .logo span{color:var(--muted);font-weight:400}
-.hd .logo{color:var(--fg);position:relative;z-index:3;padding:14px 0}.ft .logo{color:var(--white)}
+.hd .logo{color:var(--fg);position:relative;z-index:3;padding:14px 0}.ft .logo{color:var(--white);font-size:1.05rem}
 .nav{display:flex;align-items:center;gap:28px}
 .nav a.l{font:600 .72rem/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;color:var(--fg)}
 .nav a.l:hover,.nav a.l[aria-current]{border-color:var(--fg)}
@@ -140,7 +140,7 @@ input,select,textarea{width:100%;font:400 1rem var(--ui);padding:14px 16px;borde
 .rv.rd{transition:transform .2s,border-color .2s,opacity .2s;transition-delay:0s}
 @media(max-width:1099px){.card.feat{grid-template-columns:1fr}.cards.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.mnav a.l{min-height:48px;display:flex;align-items:center}}
 @media(max-width:699px){.cards.n2{grid-template-columns:1fr}.ft a{padding:11px 0}.chk input{width:24px;height:24px}}
-.ft a.logo{display:inline-block;padding:12px 0}a.meta{display:inline-block;padding:12px 0}
+.ft a.logo{display:inline-block;padding:14px 0}a.meta{display:inline-block;padding:12px 0}
 
 /* sub-brand wordmarks (Syne 700 / 400, .28em, caps; CORA always regular) */
 .wm{display:inline-block;font:700 1.05rem/1 var(--ui);letter-spacing:.28em;text-transform:uppercase;white-space:nowrap;margin-right:-.28em}
