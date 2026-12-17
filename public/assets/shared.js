@@ -188,7 +188,11 @@
       var okMsg = f.getAttribute('data-ok') || 'Thank you. Your message has been received.';
 
       // 3. Newsletter Subscription Handler (Cloudflare Worker + D1 + Turnstile)
-      if (f.classList.contains('fnl')) {
+      var isNewsletter =
+        f.classList.contains('fnl') ||
+        f.getAttribute('data-subject') === 'Newsletter subscription';
+
+      if (isNewsletter) {
         var emailVal = f.querySelector('input[name="email"]').value.trim();
         var agreedVal = f.querySelector('input[type="checkbox"]').checked;
         var hpVal = hpEl ? hpEl.value : '';
@@ -232,11 +236,16 @@
           })
           .finally(function () {
             if (btn) btn.disabled = false;
-            if (window.turnstile) window.turnstile.reset();
+            if (window.turnstile) {
+              d.querySelectorAll('.cf-turnstile').forEach(function (w) {
+                window.turnstile.reset(w);
+              });
+            }
           });
 
         return;
       }
+
 
       // 4. Contact / Other Forms (Placeholder until wired to Worker /api/contact)
       say('Contact form endpoint coming soon.');

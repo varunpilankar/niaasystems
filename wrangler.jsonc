@@ -2,7 +2,6 @@
   "name": "niaasystems",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
@@ -22,6 +21,9 @@
         "database_name": "newsletter-db-preview",
         "database_id": "c5291d20-96ed-429b-8936-4f4666288565"
       }
-    ]
+    ],
+    "vars": {
+      "TURNSTILE_SECRET_KEY": "0x4AAAAAAGzVxpQIwunC1hAmAheVeOkrmy8"
+    }
   }
 }
