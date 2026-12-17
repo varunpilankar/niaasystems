@@ -2,12 +2,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Handle Newsletter Subscription API
+    // 1. Handle Newsletter Subscription API
     if (url.pathname === '/api/subscribe' && request.method === 'POST') {
       return handleSubscribe(request, env);
     }
 
-    // Serve all static HTML/CSS/JS files from ./dist
+    // 2. Serve static files from ./dist for all other requests
     return env.ASSETS.fetch(request);
   },
 };
@@ -32,8 +32,11 @@ async function handleSubscribe(request, env) {
       });
     }
 
+    const TURNSTILE_VERIFY_URL =
+      'https://' + 'https://cloudflare.com' + '/turnstile/v0/siteverify';
+
     const ip = request.headers.get('CF-Connecting-IP');
-    const verifyRes = await fetch('https://cloudflare.com', {
+    const verifyRes = await fetch(TURNSTILE_VERIFY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
