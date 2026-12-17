@@ -32,11 +32,21 @@ async function handleSubscribe(request, env) {
       });
     }
 
-    const TURNSTILE_VERIFY_URL =
-      'https://' + 'https://cloudflare.com' + '/turnstile/v0/siteverify';
+    if (!env.TURNSTILE_SECRET_KEY) {
+      return new Response(JSON.stringify({ error: 'Server config error: TURNSTILE_SECRET_KEY missing.' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const TURNSTILE_VERIFY_URL = [
+      'https://challenges',
+      'cloudflare',
+      'com/turnstile/v0/siteverify',
+    ].join('.');
 
     const ip = request.headers.get('CF-Connecting-IP');
-    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/site/verify', {
+    const verifyRes = await fetch(TURNSTILE_VERIFY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -70,6 +80,13 @@ async function handleSubscribe(request, env) {
     }
 
     // 4. Save subscriber to Cloudflare D1
+    if (!env.DB) {
+      return new Response(JSON.stringify({ error: 'Server config error: DB binding missing.' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     await env.DB.prepare(
       'INSERT INTO subscribers (email, agreed_privacy) VALUES (?, ?)'
     )
@@ -89,9 +106,12 @@ async function handleSubscribe(request, env) {
       });
     }
 
-    return new Response(JSON.stringify({ error: 'Server error. Please try again.' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({ error: 'Server error: ' + (err.message || 'Unknown error') }),
+      {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
   }
 }
