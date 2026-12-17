@@ -14,15 +14,13 @@
       "database_id": "a702396c-c410-47b3-a6b1-81a42e1c0dcb"
     }
   ],
-  "env": {
-    "previews": {
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "newsletter-db-preview",
-          "database_id": "c5291d20-96ed-429b-8936-4f4666288565"
-        }
-      ]
-    }
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "newsletter-db-preview",
+        "database_id": "c5291d20-96ed-429b-8936-4f4666288565"
+      }
+    ]
   }
 }
