@@ -33,7 +33,7 @@ async function handleSubscribe(request, env) {
     }
 
     const ip = request.headers.get('CF-Connecting-IP');
-    const verifyRes = await fetch('https://cloudflare.com', {
+    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/site/verify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
