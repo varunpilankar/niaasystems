@@ -31,9 +31,6 @@
         "database_name": "ns-contact-db-preview",
         "database_id": "6b9fadb8-8d4a-4908-83a5-e4b1b494c83d"
       }
-    ],
-    "vars": {
-      "TURNSTILE_SECRET_KEY": "0x4AAAAAAGzVxpQIwunC1hAmAheVeOkrmy8"
-    }
+    ]
   }
 }
