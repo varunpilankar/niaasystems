@@ -5,6 +5,7 @@
     "build": "rm -rf dist && cp -r public dist"
   },
   "devDependencies": {
-    "wrangler": "^4.173.0"
+    "cf": "^1.2.0",
+    "wrangler": "^4.176.0"
   }
 }

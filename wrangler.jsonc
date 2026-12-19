@@ -12,6 +12,11 @@
       "binding": "DB",
       "database_name": "newsletter-db",
       "database_id": "a702396c-c410-47b3-a6b1-81a42e1c0dcb"
+    },
+    {
+      "binding": "CONTACT_DB",
+      "database_name": "ns-contact-db",
+      "database_id": "78c1568c-b761-4679-874e-db124a0b6f0c"
     }
   ],
   "previews": {
@@ -20,6 +25,11 @@
         "binding": "DB",
         "database_name": "newsletter-db-preview",
         "database_id": "c5291d20-96ed-429b-8936-4f4666288565"
+      },
+      {
+        "binding": "CONTACT_DB",
+        "database_name": "ns-contact-db-preview",
+        "database_id": "6b9fadb8-8d4a-4908-83a5-e4b1b494c83d"
       }
     ],
     "vars": {

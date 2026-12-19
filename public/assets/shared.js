@@ -1,6 +1,4 @@
 (function () {
-  // var CONFIG = { email: 'hello@niaasystems.com', endpoint: '' }; // Commented out until contact form is wired to Worker
-
   var d = document;
   var h = d.documentElement;
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -246,50 +244,72 @@
         return;
       }
 
+      // 4. Contact & Partnership Forms Handler (Cloudflare Worker + D1 + Turnstile)
+      var nameVal = f.querySelector('input[name="name"]').value.trim();
+      var contactEmailVal = f.querySelector('input[name="email"]').value.trim();
+      var companyVal = f.querySelector('input[name="company"]').value.trim();
+      var typeEl =
+        f.querySelector('select[name="partner_type"]') ||
+        f.querySelector('select[name="inquiry_type"]');
+      var typeVal = typeEl ? typeEl.value : '';
+      var formSource =
+        f.getAttribute('data-source') ||
+        (f.querySelector('select[name="partner_type"]') ? 'partners' : 'contact');
+      var messageVal = f.querySelector('textarea[name="message"]').value.trim();
+      var contactAgreedVal = f.querySelector('input[type="checkbox"]').checked;
+      var contactHpVal = hpEl ? hpEl.value : '';
+      var contactTokenEl = f.querySelector('input[name="cf-turnstile-response"]');
+      var contactTokenVal = contactTokenEl ? contactTokenEl.value : '';
 
-      // 4. Contact / Other Forms (Placeholder until wired to Worker /api/contact)
-      say('Contact form endpoint coming soon.');
-
-      /*
-      var fd = new FormData(f);
-      var subj = f.getAttribute('data-subject') || 'Website inquiry';
-      var t = fd.get('inquiry_type') || fd.get('partner_type');
-      if (t) subj += ' — ' + t;
-
-      if (CONFIG.endpoint) {
-        fetch(CONFIG.endpoint, {
-          method: 'POST',
-          body: fd,
-          headers: { Accept: 'application/json' },
-        })
-          .then(function (x) {
-            if (!x.ok) throw 0;
-            f.reset();
-            say(okMsg);
-          })
-          .catch(function () {
-            say('Submission failed. Please email ' + CONFIG.email + '.', 1);
-          });
+      if (!contactTokenVal) {
+        say('Please complete the security check.', 1);
         return;
       }
 
-      var body = '';
-      fd.forEach(function (v, k) {
-        if (k !== 'hp' && v) body += k.replace(/_/g, ' ') + ': ' + v + '\n';
-      });
-      location.href =
-        'mailto:' +
-        CONFIG.email +
-        '?subject=' +
-        encodeURIComponent(subj) +
-        '&body=' +
-        encodeURIComponent(body);
-      say(
-        'Your email app should open with this message prepared. If it does not, write to ' +
-          CONFIG.email +
-          '.'
-      );
-      */
+      var contactBtn = f.querySelector('button[type="submit"]');
+      if (contactBtn) contactBtn.disabled = true;
+      say('Sending message...');
+
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: formSource,
+          page_url: window.location.pathname,
+          name: nameVal,
+          email: contactEmailVal,
+          company: companyVal,
+          type: typeVal,
+          message: messageVal,
+          agreed: contactAgreedVal,
+          hp: contactHpVal,
+          token: contactTokenVal,
+        }),
+      })
+        .then(function (r) {
+          return r.json().then(function (data) {
+            return { ok: r.ok, data: data };
+          });
+        })
+        .then(function (res) {
+          if (res.ok) {
+            f.reset();
+            say(okMsg);
+          } else {
+            say(res.data.error || 'Submission failed. Please try again.', 1);
+          }
+        })
+        .catch(function () {
+          say('Network error. Please try again.', 1);
+        })
+        .finally(function () {
+          if (contactBtn) contactBtn.disabled = false;
+          if (window.turnstile) {
+            d.querySelectorAll('.cf-turnstile').forEach(function (w) {
+              window.turnstile.reset(w);
+            });
+          }
+        });
     });
 
     f.addEventListener('input', function (e) {
