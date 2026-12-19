@@ -111,7 +111,7 @@ a.card{text-decoration:none}.card .more::after,a.card::after{content:'';position
 .next-steps-action{margin-top:var(--sp);padding-top:var(--sp);border-top:1px solid var(--border)}
 .insights-teaser{padding:72px 0;background:var(--soft)}.insights-teaser .sh{margin-bottom:32px}
 /* forms */
-form{display:grid;gap:20px}.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form{display:grid;gap:20px}.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}.row div{display:flex;flex-direction:column;gap:8px}
 label{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--ink)}
 input,select,textarea{width:100%;font:400 1rem var(--ui);padding:14px 16px;border:1px solid var(--ink);background:var(--white);color:var(--ink);appearance:none;min-height:52px}
 .sel{position:relative}.sel .ic{position:absolute;right:14px;bottom:15px;width:20px;height:20px;pointer-events:none}textarea{min-height:140px;resize:vertical}[aria-invalid=true]{border-color:var(--err);border-width:2px}
