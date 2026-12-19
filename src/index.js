@@ -50,9 +50,14 @@ async function verifyTurnstile(token, request, env) {
     }),
   });
 
-  const verifyData = await verifyRes.json();
+    const verifyData = await verifyRes.json();
   if (!verifyData.success) {
-    return { ok: false, status: 403, error: 'Bot verification failed. Please try again.' };
+    const codes = (verifyData['error-codes'] || []).join(', ');
+    return {
+      ok: false,
+      status: 403,
+      error: 'Bot verification failed' + (codes ? ' (' + codes + ')' : '') + '. Please try again.',
+    };
   }
 
   return { ok: true };
