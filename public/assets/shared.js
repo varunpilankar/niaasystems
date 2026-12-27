@@ -1,5 +1,4 @@
 (function(){
-var CONFIG={email:'hello@niaasystems.com',endpoint:''}; // set endpoint to a Formspree/Getform URL to POST forms instead of opening the mail client
 var d=document,h=d.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 h.classList.remove('no-js');h.classList.add('js');
 var hd=d.querySelector('.hd'),b=d.querySelector('.burger'),m=d.querySelector('.mnav');
@@ -27,11 +26,15 @@ f.addEventListener('submit',function(e){e.preventDefault();
 if(f.querySelector('.hp input').value)return;
 var bad=[];f.querySelectorAll('[required]').forEach(function(i){var ok=i.type==='checkbox'?i.checked:(i.value.trim()&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(i.value)));i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
 if(bad.length){say('Please complete the required fields.',1);bad[0].focus();return}
-var fd=new FormData(f),subj=(f.getAttribute('data-subject')||'Website inquiry'),t=fd.get('inquiry_type')||fd.get('partner_type');if(t)subj+=' — '+t;
-var ok=f.getAttribute('data-ok')||'Thank you. Your message has been received.';
-if(CONFIG.endpoint){fetch(CONFIG.endpoint,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(x){if(!x.ok)throw 0;f.reset();say(ok)}).catch(function(){say('Submission failed. Please email '+CONFIG.email+'.',1)});return}
-var body='';fd.forEach(function(v,k){if(k!=='hp'&&v)body+=k.replace(/_/g,' ')+': '+v+'\n'});
-location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-say('Your email app should open with this message prepared. If it does not, write to '+CONFIG.email+'.')});
+var fd=new FormData(f),token=fd.get('cf-turnstile-response');
+if(!token){say('Please complete the security check.',1);return}
+var source=f.getAttribute('data-source'),ok=f.getAttribute('data-ok')||'Thank you. Your message has been received.';
+var data={email:fd.get('email').trim(),agreed:f.querySelector('input[type=checkbox]').checked,hp:fd.get('hp'),token:token};
+if(source){data.source=source;data.page_url=location.pathname;data.name=fd.get('name');data.company=fd.get('company');data.type=fd.get('inquiry_type')||fd.get('partner_type');data.message=fd.get('message')}
+var btn=f.querySelector('button[type=submit]');btn.disabled=true;say(source?'Sending message...':'Subscribing...');
+fetch(source?'/api/contact':'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().then(function(x){if(!r.ok){say(x.error||'Submission failed. Please try again.',1);return}f.reset();say(x.alreadySubscribed?'You are already subscribed.':ok)})})
+.catch(function(){say('Network error. Please try again.',1)})
+.finally(function(){btn.disabled=false;if(window.turnstile)window.turnstile.reset(f.querySelector('.cf-turnstile'))})});
 f.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid')})});
 })();
