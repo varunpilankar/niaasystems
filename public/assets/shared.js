@@ -19,15 +19,18 @@ if(par.length&&!rm){var t=false;addEventListener('scroll',function(){if(t||inner
 /* quick-inquiry cards preselect the form's inquiry type */
 d.querySelectorAll('a[data-type]').forEach(function(a){a.addEventListener('click',function(){var s=d.getElementById('inquiry_type');if(s)s.value=a.getAttribute('data-type')})});
 /* forms */
+var ts;
+function loadTurnstile(){if(ts)return;ts=d.createElement('script');ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js';ts.async=true;ts.onerror=function(){ts.remove();ts=null};d.head.appendChild(ts)}
 d.querySelectorAll('form[data-form]').forEach(function(f){
 var msg=f.querySelector('.msg');
 function say(t,e){msg.textContent=t;msg.className='msg show'+(e?' err':'')}
+f.addEventListener('focusin',loadTurnstile);f.addEventListener('pointerdown',loadTurnstile);
 f.addEventListener('submit',function(e){e.preventDefault();
 if(f.querySelector('.hp input').value)return;
 var bad=[];f.querySelectorAll('[required]').forEach(function(i){var ok=i.type==='checkbox'?i.checked:(i.value.trim()&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(i.value)));i.setAttribute('aria-invalid',!ok);if(!ok)bad.push(i)});
 if(bad.length){say('Please complete the required fields.',1);bad[0].focus();return}
 var fd=new FormData(f),token=fd.get('cf-turnstile-response');
-if(!token){say('Please complete the security check.',1);return}
+if(!token){loadTurnstile();say('Please complete the security check, then submit again.',1);return}
 var source=f.getAttribute('data-source'),ok=f.getAttribute('data-ok')||'Thank you. Your message has been received.';
 var data={email:fd.get('email').trim(),agreed:f.querySelector('input[type=checkbox]').checked,hp:fd.get('hp'),token:token};
 if(source){data.source=source;data.page_url=location.pathname;data.name=fd.get('name');data.company=fd.get('company');data.type=fd.get('inquiry_type')||fd.get('partner_type');data.message=fd.get('message')}
