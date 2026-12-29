@@ -27,6 +27,10 @@
     {
       "pattern": "niaasystems.com/*",
       "zone_name": "niaasystems.com"
+    },
+    {
+      "pattern": "www.niaasystems.com/*",
+      "zone_name": "niaasystems.com"
     }
   ]
 }
