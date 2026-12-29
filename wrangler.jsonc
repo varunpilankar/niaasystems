@@ -10,7 +10,7 @@
     "binding": "ASSETS"
   },
   // Set TURNSTILE_SECRET_KEY as a secret, never here.
-  "vars": { "TURNSTILE_HOSTNAMES": "niaasystems.com,www.niaasystems.com" },
+  "vars": { "TURNSTILE_HOSTNAMES": "niaasystems.com,https://niaasystems.com" },
   "d1_databases": [
     { "binding": "DB", "database_name": "ns-newsletter-db", "database_id": "a702396c-c410-47b3-a6b1-81a42e1c0dcb", "migrations_dir": "migrations/newsletter" },
     { "binding": "CONTACT_DB", "database_name": "ns-contact-db", "database_id": "78c1568c-b761-4679-874e-db124a0b6f0c", "migrations_dir": "migrations/contact" }
@@ -24,7 +24,7 @@
   },
   "routes": [
     {
-      "pattern": "https://niaasystems.com*",
+      "pattern": "niaasystems.com/*",
       "zone_name": "niaasystems.com"
     }
   ]
