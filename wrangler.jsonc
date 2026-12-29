@@ -24,7 +24,7 @@
   },
   "routes": [
     {
-      "pattern": "https://niaasystems.com*",
+      "pattern": "niaasystems.com/*",
       "zone_name": "niaasystems.com"
     }
   ]
