@@ -1,0 +1,62 @@
+/* scenes: tokens and motion. Brand palette only (site tokens). */
+.sc{display:block;width:100%;height:100%}
+.sc-nd{--sb:#0A0A0A;--ln:#898983;--pl:#0A0A0A;--ps:var(--n800);--ct:var(--n700);--cl:#0A0A0A;--cr:var(--n800);--sig:#FFFFFF}
+.sc-nl{--sb:#F5F4F1;--ln:#6B6B65;--pl:#FFFFFF;--ps:#E4E2DC;--ct:#FFFFFF;--cl:#E4E2DC;--cr:#F5F4F1;--sig:#0A0A0A}
+.sc-t-open{--sb:#061A10;--ln:#8EC4A0;--pl:#0C3320;--ps:var(--open-mid);--ct:var(--open-mid);--cl:#061A10;--cr:#0C3320;--sig:#8EC4A0}
+.sc-ol,.sc-nl .sc-t-open{--sb:#E0EFE6;--ln:#0C3320;--pl:#FFFFFF;--ps:#8EC4A0;--ct:#FFFFFF;--cl:#8EC4A0;--cr:#E0EFE6;--sig:#0C3320}
+.sc-ml,.sc-nl .sc-t-omni{--sb:#E6EFF7;--ln:#0D2645;--pl:#FFFFFF;--ps:#A8C4E0;--ct:#FFFFFF;--cl:#A8C4E0;--cr:#E6EFF7;--sig:#0D2645}
+.sc-t-omni{--sb:#071627;--ln:#A8C4E0;--pl:var(--omni-surf);--ps:var(--omni-mid);--ct:var(--omni-mid);--cl:#071627;--cr:#0D2645;--sig:#A8C4E0}
+.sc .sc-pt{fill:var(--pl);stroke:var(--ln)}.sc .sc-ps{fill:var(--ps);stroke:var(--ln)}
+.sc .sc-ct{fill:var(--ct);stroke:var(--ln)}.sc .sc-cl{fill:var(--cl);stroke:var(--ln)}.sc .sc-cr{fill:var(--cr);stroke:var(--ln)}
+.sc .sc-lk{stroke:var(--ln);stroke-opacity:1}
+.sc .sc-pu{stroke:var(--sig);stroke-width:2;stroke-dasharray:6 94;animation:sc-hp 6s linear infinite}
+.sc .sc-hb{fill:var(--sb);stroke:var(--ln)}.sc .sc-or{stroke:var(--sig);stroke-opacity:.6;stroke-dasharray:2 9;animation:sc-or 16s linear infinite}
+.sc .sc-lift{animation:sc-lift 6s ease-in-out infinite}.sc .sc-l2{animation-delay:-3s}
+@keyframes sc-hp{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes sc-or{to{stroke-dashoffset:-160}}@keyframes sc-lift{50%{transform:translateY(-12px)}}
+.sc .sc-bk{animation:sc-bk 12s ease-in-out infinite}.sc .sc-bk-b{animation-delay:-9s}.sc .sc-bk-c{animation-delay:-6s}.sc .sc-bk-d{animation-delay:-3s}
+.sc .sc-bk .top{stroke:var(--sig);fill:#6B6B65}
+.sc .sc-mv{animation:sc-mv 15s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes sc-bk{0%,70%,100%{opacity:1;transform:none}80%,90%{opacity:0;transform:translateY(-30px)}}
+@keyframes sc-mv{0%,10%{transform:none}19%{transform:translate(-85px,70px)}28%,42%{transform:translate(-170px,200px)}51%{transform:translate(0,166px)}60%,74%{transform:translate(170px,200px)}83%{transform:translate(85px,70px)}92%,100%{transform:none}}
+/* phones: drop the decorative field motion (10 animations per hero) */
+@media (max-width:899px){.sc .sc-st{display:none}.sc .sc-fl{animation:none}}
+.sc-off .sc *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.sc *{animation:none!important}}
+/* banners (Home cards, Brands) */
+.vis.bv.sc-box{background:#E0EFE6}.vis.bv-omni.sc-box{background:#E6EFF7}
+/* page visuals */
+.vis.sc-box{position:relative;overflow:hidden}.vis.sc-on-l{background:var(--soft)}.vis.sc-on-d{background:var(--ink)}
+.vis.sc-box .sc{position:absolute;inset:0}
+
+/* field and shared motion */
+.sc .sc-ln0{stroke:var(--ln);stroke-opacity:.08}
+.sc .sc-st{stroke:var(--sig);stroke-opacity:.25;stroke-width:1.5;stroke-dasharray:6 194;animation:sc-st 9s linear infinite}
+@keyframes sc-st{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+.sc .sc-fl{animation:sc-fl 10s ease-in-out infinite}@keyframes sc-fl{50%{transform:translateY(-12px)}}
+/* unified page hero: same template, sizes and spacing as the home hero */
+.hero.sp{display:flex;align-items:center;min-height:min(92vh,860px);isolation:isolate}
+.hero.sp .wrap{display:block;width:100%}.hero.sp .tx{position:relative;z-index:2}
+.hero.sp .hfx{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero.sp .hfx svg{display:block;width:100%;height:100%}
+.hero.sp .vis.sc-box{background:transparent;overflow:visible;margin:0;grid-column:auto}
+.hero.sp .vis .sc{position:relative;display:block;width:100%;height:100%}
+@media (min-width:900px){
+.hero.sp .tx{max-width:calc(50% - 16px)}
+.hero.sp h1{font-size:clamp(2.4rem,4.4vw,4.4rem)!important}
+.hero.sp .vis.sc-box{position:absolute;right:2%;top:var(--hh);bottom:0;width:46%;z-index:1;aspect-ratio:auto}
+}
+@media (max-width:1099px){.hero.sp{min-height:0}}
+@media (max-width:899px){
+.hero.sp{flex-direction:column;justify-content:center;align-items:stretch}
+.hero.sp h1{font-size:clamp(2.8rem,6.6vw,4.375rem)}
+.hero.sp{padding-bottom:88px}
+.hero.sp .vis.sc-box{position:relative;order:2;width:100%;max-width:640px;aspect-ratio:580/500;height:auto;margin:40px auto 0;padding:0 16px;box-sizing:border-box}
+.hero.sp .hfx{opacity:.6}
+}
+@media (max-width:600px){.hero.sp .vis.sc-box{margin-top:32px;padding:0 12px}}
+@media (min-width:900px){.hero.sp.sm{min-height:420px}.hero.sp.sm .vis.sc-box{width:34%}}
+@media (prefers-reduced-motion:reduce){.hero.sp .hfx,.hero.sp .vis svg{animation:none}}
+
+.hero.sp .tx .meta{margin-top:20px}
+/* page-hero orbit ring stays hairline (not covered by the --sw outline rule) */
+.hero.sp .vis .sc .sc-or{stroke-width:.7}
