@@ -264,7 +264,7 @@
     if (tsLoading || window.turnstile) return;
     tsLoading = true;
     var s = d.createElement('script');
-    s.src = 'https://cloudflare.com';
+    s.src = "https://cloudflare.com";
     s.async = true;
     s.onerror = function () { tsLoading = false; s.remove(); };
     d.head.appendChild(s);
