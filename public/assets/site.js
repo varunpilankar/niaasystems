@@ -307,7 +307,7 @@
       tsDiv.style.margin = '0.75rem 0';
       var submitBtn = f.querySelector('button[type="submit"]');
       var msgEl = f.querySelector('.msg');
-      if (submitBtn && !submitBtn.closest('.frow')) submitBtn.insertAdjacentElement('beforebegin', tsDiv);
+      if (submitBtn && !submitBtn.closest('.frow, .row')) submitBtn.insertAdjacentElement('beforebegin', tsDiv);
       else if (msgEl) msgEl.insertAdjacentElement('beforebegin', tsDiv);
       else f.appendChild(tsDiv);
     }
