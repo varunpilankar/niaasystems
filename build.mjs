@@ -1,4 +1,4 @@
-// public/ -> dist/: inline minified CSS, defer hashed JS, preload critical fonts.
+// public/ -> dist/: inline minified CSS (with fixed /assets/fonts/ paths), defer hashed JS, preload critical fonts.
 import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { transformSync } from 'esbuild';
@@ -12,11 +12,12 @@ const emit = (name, ext, code) => {
   return file;
 };
 const read = f => readFileSync(`public/assets/${f}`, 'utf8');
-const rawCss = transformSync(['shared.css', 'scenes.css', 'premium.css'].map(read).join('\n'), { loader: 'css', minify: true }).code;
+const rawCss = transformSync(['shared.css', 'scenes.css', 'premium.css'].map(read).join('\n'), { loader: 'css', minify: true })
+  .code.replace(/url\((['"]?)\.?\/?fonts\//g, 'url($1/assets/fonts/');
 const js = emit('site', 'js', transformSync(read('site.js'), { minify: true }).code);
 for (const f of ['shared.css', 'scenes.css', 'premium.css', 'site.js']) rmSync(`dist/assets/${f}`);
 
-const preloads = '<link rel="preload" href="assets/fonts/syne-latin-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>';
+const preloads = '<link rel="preload" href="/assets/fonts/syne-latin-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>';
 
 for (const f of readdirSync('dist').filter(f => f.endsWith('.html'))) {
   let html = readFileSync(`dist/${f}`, 'utf8')
