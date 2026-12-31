@@ -1,8 +1,17 @@
-/assets/shared.css
-  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/assets/shared.js
-  Cache-Control: public, max-age=31536000, immutable
+https://niaasystems.com/*
+  Strict-Transport-Security: max-age=31536000
 
-/assets/*
-  Cache-Control: public, max-age=2592000
+https://www.niaasystems.com/*
+  Strict-Transport-Security: max-age=31536000
+
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
