@@ -264,7 +264,7 @@
     if (tsLoading || window.turnstile) return;
     tsLoading = true;
     var s = d.createElement('script');
-    s.src = "https://https://cloudflare.com/turnstile/v0/api.js";
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
     s.async = true;
     s.onerror = function () { tsLoading = false; s.remove(); };
     d.head.appendChild(s);
