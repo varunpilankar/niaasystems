@@ -22,6 +22,8 @@ for (const f of readdirSync('dist').filter(f => f.endsWith('.html'))) {
     .replace(/<link rel="stylesheet" href="\/?assets\/styles\.css[^"]*">/, () => `<style>${css}</style>`)
     .replace(/<script src="(\/?assets\/)site\.js[^"]*"/, `<script defer src="$1${js}"`)
     .replace(/<img (?![^>]*(?:loading=|assets\/icons\/))/g, '<img loading="lazy" decoding="async" ');
+  const siteKey = (process.env.TURNSTILE_SITE_KEY || '').replace(/[^\w-]/g, '');
+  if (siteKey) html = html.replace('</head>', `<meta name="turnstile-site-key" content="${siteKey}"></head>`);
   writeFileSync(`dist/${f}`, html);
 }
 

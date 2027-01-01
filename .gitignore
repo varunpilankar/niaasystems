@@ -2,9 +2,12 @@ node_modules
 dist
 .wrangler
 .env
-.env.*
-!.env.example
 .dev.vars
-.dev.vars.*
-!.dev.vars.example
 .DS_Store
+.env*
+.dev.vars
+*.pem
+*.key
+wrangler.toml.bak
+.wrangler/
+node_modules/

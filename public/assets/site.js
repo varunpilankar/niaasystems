@@ -147,6 +147,13 @@
        viewBox and the element size, no layout reads)
      - draw-on: svg gets .sc-in once 20% visible, .sc-done when the animation is over
      - pause: the parent gets .sc-off while the scene is offscreen */
+  // Moving lines and cubes get their own layer, so animating them does not redraw the grid.
+  d.querySelectorAll('.hfx > svg').forEach(function (s) {
+    var move = s.cloneNode(false);
+    move.classList.add('hfx-move');
+    while (s.children.length > 1) move.appendChild(s.children[1]);
+    s.parentNode.appendChild(move);
+  });
   var scenes = [].slice.call(d.querySelectorAll('svg.sc,.hbg svg,.hfx svg'));
   var DRAW_MS = 1300;
 
@@ -155,6 +162,7 @@
     if (svg.closest('.hfx')) return; // decorative field: no draw-on
     var hbg = !!svg.closest('.hbg');
     [].forEach.call(svg.querySelectorAll(hbg ? 'path:not(.sc-pu)' : '.sc-pt,.sc-ps'), function (p) {
+      if (p.closest('.node')) return; // platforms have their own cycle; draw-on would restart it late
       p.setAttribute('pathLength', '1');
       p.setAttribute('data-draw', '');
     });
@@ -228,7 +236,6 @@
   }
   if (canHover && !reduced) {
     var hero = d.querySelector('.hero');
-    if (hero) pointerDepth(hero, [].slice.call(hero.querySelectorAll('.vis.sc-box,.hbg,.hfx')), '--px', '--py', false);
     d.querySelectorAll('.vis.sc-box').forEach(function (box) {
       if (box.closest('.hero')) return;
       pointerDepth(box.closest('.card') || box, [box], '--bx', '--by', true);
@@ -300,7 +307,70 @@
     });
   });
 
+  /* ---------- Turnstile: on only when the build has a site key; loads on first use ---------- */
+  var key = d.querySelector('meta[name="turnstile-site-key"]');
+  if (key) {
+    var loading;
+    d.addEventListener('focusin', function (e) {
+      var f = e.target.closest && e.target.closest('form[data-form]');
+      if (!f || f.querySelector('.cf-turnstile')) return;
+      var slot = d.createElement('div');
+      slot.className = 'cf-turnstile';
+      f.insertBefore(slot, f.querySelector(':scope > button[type=submit], :scope > .msg'));
+      loading = loading || new Promise(function (done) {
+        var s = d.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.onload = done;
+        d.head.appendChild(s);
+      });
+      loading.then(function () {
+        window.turnstile.render(slot, { sitekey: key.content, size: slot.clientWidth < 300 ? 'compact' : 'flexible' });
+      });
+    });
+  }
+
+  /* ---------- scenes follow the pointer, eased frame by frame ---------- */
+  var heroEl = d.querySelector('.hero');
+  if (heroEl && canHover && !reduced) {
+    var layers = [].slice.call(heroEl.querySelectorAll('.vis.sc-box .sc, .hbg svg, .hfx svg'));
+    var tx = 0, ty = 0, x = 0, y = 0, frame = 0, last = 0;
+    var tick = function (now) {
+      var k = 1 - Math.pow(0.002, Math.min(now - last, 50) / 1000);
+      last = now;
+      if (!root.classList.contains('motion-off')) {
+        x += (tx - x) * k; y += (ty - y) * k;
+        layers.forEach(function (el) {
+          var back = el.parentElement.classList.contains('hfx');
+          el.style.transform = 'translate3d(' + (x * (back ? -8 : 5)).toFixed(2) + 'px,' + (y * (back ? -5 : 3)).toFixed(2) + 'px,0)';
+        });
+      }
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 && !root.classList.contains('motion-off') ? requestAnimationFrame(tick) : 0;
+    };
+    var aim = function (nx, ny) {
+      tx = nx; ty = ny;
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    };
+    heroEl.addEventListener('pointermove', function (e) {
+      var r = heroEl.getBoundingClientRect();
+      aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
+    });
+    heroEl.addEventListener('pointerleave', function () { aim(0, 0); });
+  }
+
   /* ---------- forms ---------- */
+  var TURNSTILE_SITEKEY = '0x4AAAAAAGzVxkO1J-_XzDCV';
+  var tsLoading = false;
+
+  function loadTurnstile() {
+    if (tsLoading || window.turnstile) return;
+    tsLoading = true;
+    var s = d.createElement('script');
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    s.async = true;
+    s.onerror = function () { tsLoading = false; s.remove(); };
+    d.head.appendChild(s);
+  }
+
   d.querySelectorAll('a[data-type]').forEach(function (a) {
     a.addEventListener('click', function () {
       var s = d.getElementById('inquiry_type');
@@ -322,17 +392,43 @@
   }
 
   d.querySelectorAll('form[data-form]').forEach(function (f) {
+    var subject = f.getAttribute('data-subject') || '';
+    var source = subject === 'Website enquiry' ? 'contact'
+      : subject === 'Partnership enquiry' ? 'partners'
+      : '';
+    var action = source || 'newsletter';
+
+    var tsDiv = f.querySelector('.cf-turnstile');
+    if (!tsDiv) {
+      tsDiv = d.createElement('div');
+      tsDiv.className = 'cf-turnstile';
+      tsDiv.setAttribute('data-sitekey', TURNSTILE_SITEKEY);
+      tsDiv.setAttribute('data-action', action);
+      tsDiv.setAttribute('data-theme', source ? 'light' : 'auto');
+      tsDiv.style.margin = '0.75rem 0';
+      var submitBtn = f.querySelector('button[type="submit"]');
+      var msgEl = f.querySelector('.msg');
+      if (submitBtn && !submitBtn.closest('.frow, .row')) submitBtn.insertAdjacentElement('beforebegin', tsDiv);
+      else if (msgEl) msgEl.insertAdjacentElement('beforebegin', tsDiv);
+      else f.appendChild(tsDiv);
+    }
+
     var msg = f.querySelector('.msg');
     function say(text, isError) {
       if (!msg) return;
       msg.textContent = text;
       msg.className = 'msg show' + (isError ? ' err' : '');
-      msg.setAttribute('role', isError ? 'alert' : 'status'); // errors interrupt, confirmations do not
+      msg.setAttribute('role', isError ? 'alert' : 'status');
     }
+
+    f.addEventListener('focusin', loadTurnstile);
+    f.addEventListener('pointerdown', loadTurnstile);
+
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var trap = f.querySelector('.hpot input');
+      var trap = f.querySelector('.hpot input, .hp input');
       if (trap && trap.value) return;
+
       var bad = [];
       f.querySelectorAll('.ferr').forEach(function (x) { x.remove(); });
       f.querySelectorAll('[required]').forEach(function (i) {
@@ -344,23 +440,61 @@
       if (bad.length) { say('Check the fields marked with an error.', true); bad[0].focus(); return; }
 
       var fd = new FormData(f);
-      var subject = f.getAttribute('data-subject') || 'Website inquiry';
-      var kind = fd.get('inquiry_type') || fd.get('partner_type');
-      if (kind) subject += ': ' + kind;
-      var okText = f.getAttribute('data-ok') || 'Thank you. Your message has been received.';
-
-      if (CONFIG.endpoint) {
-        fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-          .then(function (res) { if (!res.ok) throw 0; f.reset(); say(okText); })
-          .catch(function () { say('Submission failed. Please email ' + CONFIG.email + '.', true); });
+      var token = fd.get('cf-turnstile-response');
+      if (!token) {
+        loadTurnstile();
+        say('Please complete the security check, then submit again.', true);
         return;
       }
-      var body = '';
-      fd.forEach(function (v, k) { if (k !== 'hp' && v) body += k.replace(/_/g, ' ') + ': ' + v + '\n'; });
-      location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      say('Your email app should open with this message prepared. If it does not, write to ' + CONFIG.email + '.');
+
+      var okText = f.getAttribute('data-ok') || 'Thank you. Your message has been received.';
+      var chk = f.querySelector('input[type="checkbox"]');
+      var payload = {
+        email: (fd.get('email') || '').trim(),
+        agreed: chk ? chk.checked : true,
+        hp: trap ? trap.value : '',
+        token: token
+      };
+
+      if (source) {
+        payload.source = source;
+        payload.page_url = location.pathname;
+        payload.name = fd.get('name');
+        payload.company = fd.get('company');
+        payload.type = fd.get('inquiry_type') || fd.get('partner_type');
+        payload.message = fd.get('message');
+      }
+
+      var btn = f.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      say(source ? 'Sending message...' : 'Subscribing...');
+
+      fetch(source ? '/api/contact' : '/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) {
+          return r.json().then(function (x) {
+            if (!r.ok) {
+              say(x.error || 'Submission failed. Please try again.', true);
+              return;
+            }
+            f.reset();
+            say(x.alreadySubscribed ? 'You are already subscribed.' : okText);
+          });
+        })
+        .catch(function () {
+          say('Network error. Please try again.', true);
+        })
+        .finally(function () {
+          if (btn) btn.disabled = false;
+          if (window.turnstile && tsDiv) window.turnstile.reset(tsDiv);
+        });
     });
-    f.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid');
+
+    f.addEventListener('input', function (e) {
+      e.target.removeAttribute('aria-invalid');
       var x = e.target.id && d.getElementById(e.target.id + '-error');
       if (x) { x.remove(); e.target.removeAttribute('aria-describedby'); }
     });
