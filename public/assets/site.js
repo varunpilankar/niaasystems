@@ -307,28 +307,6 @@
     });
   });
 
-  /* ---------- Turnstile: on only when the build has a site key; loads on first use ---------- */
-  var key = d.querySelector('meta[name="turnstile-site-key"]');
-  if (key) {
-    var loading;
-    d.addEventListener('focusin', function (e) {
-      var f = e.target.closest && e.target.closest('form[data-form]');
-      if (!f || f.querySelector('.cf-turnstile')) return;
-      var slot = d.createElement('div');
-      slot.className = 'cf-turnstile';
-      f.insertBefore(slot, f.querySelector(':scope > button[type=submit], :scope > .msg'));
-      loading = loading || new Promise(function (done) {
-        var s = d.createElement('script');
-        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        s.onload = done;
-        d.head.appendChild(s);
-      });
-      loading.then(function () {
-        window.turnstile.render(slot, { sitekey: key.content, size: slot.clientWidth < 300 ? 'compact' : 'flexible' });
-      });
-    });
-  }
-
   /* ---------- scenes follow the pointer, eased frame by frame ---------- */
   var heroEl = d.querySelector('.hero');
   if (heroEl && canHover && !reduced) {
