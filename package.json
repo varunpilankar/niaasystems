@@ -2,14 +2,14 @@
   "name": "niaasystems",
   "private": true,
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.25.10",
+    "serve": "^14.2.8",
     "wrangler": "^4.173.0"
-  },
-  "allowScripts": {
-    "esbuild@0.28.2": true,
-    "fsevents@2.3.3": true,
-    "workerd@1.20261208.1": true
   }
 }
