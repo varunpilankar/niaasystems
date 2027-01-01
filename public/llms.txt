@@ -1,0 +1,21 @@
+# NIAA Systems
+
+> Mumbai-based parent company of OPENCORA and OMNICORA. OPENCORA builds modern cloud platforms; OMNICORA, a Managed Service Provider, operates them.
+
+## Company
+- [Home](https://niaasystems.com/): overview
+- [About](https://niaasystems.com/about): company background
+- [Brands](https://niaasystems.com/brands): OPENCORA and OMNICORA, and how they work together
+- [Services](https://niaasystems.com/services): build and operate services
+- [Partners](https://niaasystems.com/partners): partnership information
+- [FAQ](https://niaasystems.com/faq): common questions
+
+## Actions
+- [Contact or enquire](https://niaasystems.com/contact): web form for a person to submit; protected by Turnstile, so automated submission is not supported
+- Email: hello@niaasystems.com
+- [Careers](https://niaasystems.com/careers)
+
+## Optional
+- [Insights](https://niaasystems.com/insights)
+- [Press and media kit](https://niaasystems.com/press)
+- [Full site text](https://niaasystems.com/llms-full.txt)

@@ -1,6 +1,7 @@
 // public/ -> dist/: one minified, content-hashed CSS and JS file; public/ stays readable.
 import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync, appendFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { agentReady, writeLlmsFull } from './seo.mjs';
 import { transformSync } from 'esbuild';
 
 rmSync('dist', { recursive: true, force: true });
@@ -24,8 +25,9 @@ for (const f of readdirSync('dist').filter(f => f.endsWith('.html'))) {
     .replace(/<img (?![^>]*(?:loading=|assets\/icons\/))/g, '<img loading="lazy" decoding="async" ');
   const siteKey = (process.env.TURNSTILE_SITE_KEY || '').replace(/[^\w-]/g, '');
   if (siteKey) html = html.replace('</head>', `<meta name="turnstile-site-key" content="${siteKey}"></head>`);
-  writeFileSync(`dist/${f}`, html);
+  writeFileSync(`dist/${f}`, agentReady(f, html));
 }
 
 // Hashed files never change, so they can be cached for a year.
 appendFileSync('dist/_headers', `\n/assets/${js}\n  Cache-Control: public, max-age=31536000, immutable\n\n/assets/*.svg\n  Cache-Control: public, max-age=604800\n\n/assets/*.png\n  Cache-Control: public, max-age=604800\n`);
+writeLlmsFull();

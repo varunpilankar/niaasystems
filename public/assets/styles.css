@@ -630,3 +630,24 @@ form .chk a{display:inline;min-height:0;padding:0}
 @media(min-width:900px){.hero .hfx::before{-webkit-mask-image:radial-gradient(ellipse 30% 55% at 72% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 30% 55% at 72% 52%,#000 55%,transparent 100%)}}
 .hero .hfx .sc-ln0{stroke-opacity:.16}.hero:not(.d) .hfx .sc-ln0{stroke-opacity:.22}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.hero :is(.hfx,.hbg,.vis.sc-box)>svg{will-change:transform}}
+
+/* phones in landscape: copy left, scene right, one screen */
+.mnav a.l{flex-shrink:0}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1099px){
+.wrap{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.hero.hero{display:flex;align-items:center;min-height:100svh;padding:calc(var(--hh) + env(safe-area-inset-top,0px) + 16px) 0 16px}
+.hero.hero.sm{min-height:0}
+.hero.hero>.wrap{width:100%;margin-top:0;margin-bottom:0}
+.hero.hero:not(.sm) .tx{max-width:58%}
+.hero.hero h1{font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.1;margin:0}
+.hero.hero .eyebrow{margin:0 0 12px}
+.hero.hero .lead{font-size:.875rem;line-height:1.6;margin-top:12px}
+.hero.hero .btns{display:flex;flex-direction:row;flex-wrap:wrap;margin-top:16px;gap:10px}.hero.hero .btns .btn{flex:0 0 auto;width:auto!important;min-height:44px;padding:10px;letter-spacing:.02em;font-size:.6875rem}
+.hero.hero .vis.sc-box,.hero.hero .bg.hbg{position:absolute;left:auto;right:env(safe-area-inset-right,0px);top:calc(var(--hh) + 8px);bottom:56px;width:38%;max-width:none;height:auto;margin:0;opacity:1}
+.hero.hero .vis.sc-box>svg,.hero.hero .bg.hbg>svg{width:100%;height:100%;max-width:none}
+.hero .hfx,.hero .hfx::before{-webkit-mask-image:none;mask-image:none}.hero .hfx::before{display:none}
+.hero .hfx{opacity:.5}
+.js .mnav{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,44px) auto;grid-auto-flow:column;align-content:start;column-gap:40px;row-gap:0;padding:calc(var(--hh) + 2px) max(var(--pad),env(safe-area-inset-right)) 12px max(var(--pad),env(safe-area-inset-left))}
+.js .mnav a.l{font-size:1.375rem;min-height:0;height:44px;padding:0;display:flex;align-items:center}
+.js .mnav .bs{grid-row:5;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;padding-top:0}.js .mnav .bs>span{display:none}.js .mnav .bs .btn{min-height:44px;padding-top:8px;padding-bottom:8px}
+}
