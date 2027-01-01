@@ -20,7 +20,7 @@ for (const f of ['styles.css', 'site.js']) rmSync(`dist/assets/${f}`);
 
 for (const f of readdirSync('dist').filter(f => f.endsWith('.html'))) {
   let html = readFileSync(`dist/${f}`, 'utf8')
-    .replace(/<link rel="stylesheet" href="\/?assets\/styles\.css[^"]*">/, () => `<style>${css}</style>`)
+    .replace(/<link rel="stylesheet" href="\/?assets\/styles\.css[^"]*">/, () => `<link rel="preload" href="/assets/fonts/syne-latin-600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin><style>${css}</style>`)
     .replace(/<script src="(\/?assets\/)site\.js[^"]*"/, `<script defer src="$1${js}"`)
     .replace(/<img (?![^>]*(?:loading=|assets\/icons\/))/g, '<img loading="lazy" decoding="async" ');
   const siteKey = (process.env.TURNSTILE_SITE_KEY || '').replace(/[^\w-]/g, '');
