@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "name": "NIAA Systems",
+  "description": "Cloud infrastructure company headquartered in Mumbai, India. Parent company behind OPENCORA and OMNICORA.",
+  "url": "https://niaasystems.com",
+  "resources": [
+    {
+      "name": "LLM Overview",
+      "type": "llms-txt",
+      "url": "https://niaasystems.com",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "Full Site Markdown Digest",
+      "type": "llms-full-txt",
+      "url": "https://niaasystems.com",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "XML Sitemap",
+      "type": "sitemap",
+      "url": "https://niaasystems.com",
+      "mediaType": "application/xml"
+    },
+    {
+      "name": "Contact & Partnership Inquiry",
+      "type": "web-form",
+      "url": "https://niaasystems.com",
+      "mediaType": "text/html"
+    }
+  ]
+}
