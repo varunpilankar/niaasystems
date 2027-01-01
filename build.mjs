@@ -29,5 +29,5 @@ for (const f of readdirSync('dist').filter(f => f.endsWith('.html'))) {
 }
 
 // Hashed files never change, so they can be cached for a year.
-appendFileSync('dist/_headers', `\n/assets/${js}\n  Cache-Control: public, max-age=31536000, immutable\n\n/assets/*.svg\n  Cache-Control: public, max-age=604800\n\n/assets/*.png\n  Cache-Control: public, max-age=604800\n`);
+appendFileSync('dist/_headers', `\n/assets/${js}\n  Cache-Control: public, max-age=31536000, immutable\n\n/assets/*.svg\n  Cache-Control: public, max-age=31536000\n\n/assets/*/*.svg\n  Cache-Control: public, max-age=31536000\n\n/assets/*/*/*.svg\n  Cache-Control: public, max-age=31536000\n\n/assets/*.png\n  Cache-Control: public, max-age=31536000\n`);
 writeLlmsFull();
