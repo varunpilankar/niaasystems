@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "NIAA Systems",
+    "identifier": "niaasystems.com",
+    "documentationUrl": "https://niaasystems.com",
+    "logoUrl": "https://niaasystems.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:niaasystems.com:docs:llms-overview",
+      "displayName": "NIAA Systems LLM Overview",
+      "type": "text/plain",
+      "url": "https://niaasystems.com",
+      "description": "Structured overview of NIAA Systems, OPENCORA, and OMNICORA.",
+      "representativeQueries": [
+        "What does NIAA Systems do?",
+        "How do OPENCORA and OMNICORA differ?"
+      ]
+    },
+    {
+      "identifier": "urn:air:niaasystems.com:docs:llms-full",
+      "displayName": "NIAA Systems Full Site Digest",
+      "type": "text/plain",
+      "url": "https://niaasystems.com",
+      "description": "Complete Markdown digest of NIAA Systems pages and services.",
+      "representativeQueries": [
+        "What cloud infrastructure services does NIAA Systems offer?",
+        "Where is NIAA Systems headquartered?"
+      ]
+    }
+  ]
+}

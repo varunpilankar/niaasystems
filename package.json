@@ -2,7 +2,7 @@
   "name": "niaasystems",
   "private": true,
   "scripts": {
-    "build": "rm -rf dist && cp -r public dist"
+    "build": "node build.mjs"
   },
   "devDependencies": {
     "cf": "^1.2.0",

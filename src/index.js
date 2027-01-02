@@ -12,7 +12,23 @@ export default {
       return handleContact(request, env);
     }
 
-    // 3. Serve static files from ./dist for all other requests
+    // 3. Serve Markdown overview when AI agents negotiate Accept: text/markdown
+    const accept = request.headers.get('Accept') || '';
+    if (request.method === 'GET' && accept.includes('text/markdown') && !accept.includes('text/html')) {
+      const mdRes = await env.ASSETS.fetch(new Request(new URL('/llms.txt', url.origin)));
+      if (mdRes.ok) {
+        return new Response(await mdRes.text(), {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Vary': 'Accept',
+            'Cache-Control': 'public, max-age=3600',
+          },
+        });
+      }
+    }
+
+    // 4. Serve static files from ./dist for all other requests
     return env.ASSETS.fetch(request);
   },
 };
@@ -29,7 +45,9 @@ async function verifyTurnstile(token, request, env) {
     return { ok: false, status: 400, error: 'Security check missing.' };
   }
 
-  if (!env.TURNSTILE_SECRET_KEY) {
+  const isLocal = ['localhost', '127.0.0.1'].includes(new URL(request.url).hostname);
+  const secretKey = env.TURNSTILE_SECRET_KEY || (isLocal ? '1x0000000000000000000000000000000AA' : '');
+  if (!secretKey) {
     return { ok: false, status: 500, error: 'Server config error: TURNSTILE_SECRET_KEY missing.' };
   }
 
@@ -44,7 +62,7 @@ async function verifyTurnstile(token, request, env) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      secret: env.TURNSTILE_SECRET_KEY,
+      secret: secretKey,
       response: token,
       remoteip: ip,
     }),
