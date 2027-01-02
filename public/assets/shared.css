@@ -240,3 +240,9 @@ html:has(head>link[rel="canonical"][href="https://niaasystems.com/partners"]) ma
 .bl{display:block;height:.7em;--lg2:#898983;overflow:visible}.bl-niaa{width:12.353em}.ft .logo .bl-niaa{height:.85em}button[disabled],.btn[disabled]{opacity:.48;cursor:not-allowed;pointer-events:none}
 
 .bl-open{width:9.404em}.bl-omni{width:9.263em}.card h3 .bl-open,.card h3 .bl-omni{height:.82em}
+
+
+/* ===== Partner logos (local SVG wordmarks) ===== */
+.partner-logo.anthropic img,.partner-logo.cloudflare img{height:auto;max-height:60px;object-fit:contain;object-position:left center}
+.partner-logo.anthropic img{width:min(100%,220px)}
+.partner-teaser-logo.anthropic img{width:min(100%,180px);height:auto}
